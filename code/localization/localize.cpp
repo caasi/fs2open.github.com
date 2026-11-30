@@ -188,7 +188,7 @@ static int voice_language_deserializer(const json_t* value)
 		throw std::runtime_error("unknown voice language value");
 	}
 
-	int lang = language_deserializer(value);
+	const int lang = language_deserializer(value);
 	if (lang < 0) {
 		// a language this mod does not have: as if the player had not chosen, so that the default applies
 		throw std::runtime_error("unknown voice language");
@@ -225,7 +225,7 @@ static std::optional<int> voice_language_from_name(const SCP_string& name)
 		return LCL_VOICE_TEXT_LANGUAGE;
 	}
 
-	int lang = lcl_find_lang_index_by_name(name);
+	const int lang = lcl_find_lang_index_by_name(name);
 	if (lang < 0) {
 		return std::nullopt;
 	}
@@ -412,7 +412,7 @@ void lcl_init(int lang_init)
 
 	// show -voice_language in the options menu and disable the control; the lookup reads the flag itself
 	if (!Cmdline_voice_lang.empty()) {
-		auto voice_lang = voice_language_from_name(Cmdline_voice_lang);
+		const auto voice_lang = voice_language_from_name(Cmdline_voice_lang);
 		if (voice_lang.has_value()) {
 			options::OptionsManager::instance()->setOverride("Audio.VoiceLanguage",
 				std::unique_ptr<json_t>(voice_language_serializer(*voice_lang)), "-voice_language");
